@@ -1,0 +1,110 @@
+#include <iostream>
+#include <string>
+#include <iomanip>
+using namespace std;
+
+const int MAX_STUDENTS = 20;
+
+struct studentType {
+    string studentFName;
+    string studentLName;
+    int testScore;
+    char grade;
+};
+
+// Function to read student data into the array
+void readStudentData(studentType students[], int& studentCount) {
+    string firstNames[MAX_STUDENTS] = {
+        "Jeno", "Levi", "Hua", "Ilay", "Zhenya", "Yoo", 
+        "Satria", "Johan", "William", "Caesar", "Gong", 
+        "Wang", "Pond", "Loid", "Shouta", "Michael", 
+        "Seishiro", "Rin", "Yoon", "Erwin"
+    };
+
+    int scores[MAX_STUDENTS] = {
+        85, 92, 78, 88, 95, 80, 
+        70, 91, 84, 89, 77, 
+        93, 76, 82, 90, 67, 
+        87, 81, 94, 75
+    };
+
+    string lastNames[MAX_STUDENTS] = {
+        "Lee", "Ackerman", "Cheng", "Riegrow", "Yevgeniya",
+        "Taejoo", "Josiana", "Liebert", "Moriarty", "Alexandrovich",
+        "Jun", "Yibo", "Naravit", "Forger", "Kazehaya",
+        "Kaiser", "Nagi", "Itoshi", "Jay", "Smith"
+    };
+
+    for (int i = 0; i < studentCount; ++i) {
+        students[i].studentFName = firstNames[i];
+        students[i].studentLName = lastNames[i];
+        students[i].testScore = scores[i];
+    }
+}
+
+// Function to assign relevant grades to each student
+void assignGrades(studentType students[], int studentCount) {
+    for (int i = 0; i < studentCount; ++i) {
+        if (students[i].testScore >= 90) {
+            students[i].grade = 'A';
+        } else if (students[i].testScore >= 80) {
+            students[i].grade = 'B';
+        } else if (students[i].testScore >= 70) {
+            students[i].grade = 'C';
+        } else if (students[i].testScore >= 60) {
+            students[i].grade = 'D';
+        } else {
+            students[i].grade = 'F';
+        }
+    }
+}
+
+// Function to find the highest test score
+int findHighestScore(studentType students[], int studentCount) {
+    int highestScore = students[0].testScore;
+    for (int i = 1; i < studentCount; ++i) {
+        if (students[i].testScore > highestScore) {
+            highestScore = students[i].testScore;
+        }
+    }
+    return highestScore;
+}
+
+// Function to print the name of the student with the highest score
+void printHighestScore(studentType students[], int studentCount, int highestScore) {
+    cout << "Student(s) with the highest test score (" << highestScore << "):" << endl;
+    for (int i = 0; i < studentCount; ++i) {
+        if (students[i].testScore == highestScore) {
+            cout << students[i].studentLName << ", " << students[i].studentFName << endl;
+        }
+    }
+}
+
+// Main function
+int main() {
+    studentType students[MAX_STUDENTS];
+    int studentCount = MAX_STUDENTS;
+
+    // Call function to read student data
+    readStudentData(students, studentCount);
+
+    // Call function to assign grades
+    assignGrades(students, studentCount);
+
+    // Find the highest score
+    int highestScore = findHighestScore(students, studentCount);
+
+    // Print students with the highest score
+    printHighestScore(students, studentCount, highestScore);
+
+    // Display all student data
+    cout << "\nStudent Data:" << endl;
+    for (int i = 0; i < studentCount; ++i) {
+        cout << setw(12) << left << students[i].studentLName << ", "
+             << setw(10) << left << students[i].studentFName
+             << " Score: " << setw(3) << students[i].testScore
+             << " Grade: " << students[i].grade << endl;
+    }
+
+    return 0;
+}
